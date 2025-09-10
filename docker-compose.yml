@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    volumes:
+      - .:/app
+    environment:
+      - NODE_ENV=develop
+    ports:
+      - 8000:8000
+    depends_on:
+      - elasticsearch
+      - redis
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.12.0
+    volumes:
+      - /usr/share/elasticsearch/data
+    environment:
+      - discovery.type=single-node
+
+  redis:
+    image: redis:alpine
+    volumes:
+      - /usr/share/redis/data

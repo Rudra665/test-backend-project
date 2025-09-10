@@ -1,0 +1,2 @@
+AI Used = Chatgpt
+Purpose = To Get sample json schema and some products.
